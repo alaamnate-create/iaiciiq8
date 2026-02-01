@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>إلى شهد ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(45deg, #ffd1dc, #ffe6ee);
+}
+
+/* ========= الشاشات ========= */
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#screen1 {
+  z-index: 2;
+}
+
+#screen2 {
+  display: none;
+  z-index: 3;
+  background: linear-gradient(45deg, #ffb3c6, #ffd6e0);
+}
+
+/* ========= الكارد ========= */
+.card {
+  background: rgba(255,255,255,0.3);
+  padding: 35px;
+  border-radius: 25px;
+  width: 380px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,0,0,0.2);
+}
+
+#videoBox {
+  width: 260px;
+  margin: 0 auto 20px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+#videoBox video {
+  width: 100%;
+}
+
+#text {
+  font-size: 26px;
+  line-height: 2;
+  color: #d62828;
+  min-height: 180px;
+  white-space: pre-line;
+}
+
+/* ========= الأزرار ========= */
+button {
+  padding: 12px 28px;
+  font-size: 20px;
+  border-radius: 30px;
+  border: none;
+  margin: 15px;
+  cursor: pointer;
+}
+
+#yes {
+  background: white;
+  color: #d62828;
+}
+
+#no {
+  background: rgba(0,0,0,0.4);
+  color: white;
+}
+
+/* ========= القلوب ========= */
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 26px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* ========= القلب النهائي ========= */
+#heartBox {
+  width: 260px;
+  height: 260px;
+  clip-path: path("M130 35
+    C 130 0, 0 0, 0 85
+    C 0 160, 130 210, 130 260
+    C 130 210, 260 160, 260 85
+    C 260 0, 130 0, 130 35 Z");
+  overflow: hidden;
+  animation: beat 1.4s infinite;
+  box-shadow: 0 0 35px rgba(255,0,80,0.6);
+}
+
+#heartBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========= نبض القلب ========= */
+@keyframes beat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.05); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- الشاشة الأولى -->
+<div class="screen" id="screen1">
+  <div class="card">
+
+    <div id="videoBox">
+      <video autoplay muted loop>
+        <source src="bg.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div id="text">تحبيني لو لا؟ 💔</div>
+
+    <button id="yes">نعم 😳</button>
+    <button id="no">لا 🙄</button>
+
+  </div>
+</div>
+
+<!-- الشاشة الثانية -->
+<div class="screen" id="screen2">
+  <div id="heartBox">
+    <img src="hanna.jpg">
+  </div>
+</div>
+
+<audio id="voice" src="voice.mp3"></audio>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const text = document.getElementById("text");
+const voice = document.getElementById("voice");
+
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+
+let step = 0;
+
+const poem = [
+  {t:0, l:"شهد…"},
+  {t:3, l:"أنا لا أحبكِ"},
+  {t:7, l:"أنا أذوب فيكِ"},
+  {t:12, l:"كأن قلبي"},
+  {t:16, l:"خُلق ليستقر بين يديكِ"},
+  {t:22, l:"أعشقكِ"},
+  {t:26, l:"عشقًا"},
+  {t:30, l:"لو وُزِّع على البشر"},
+  {t:35, l:"لاكتفوا"}
+];
+
+no.onmouseover = () => {
+  no.style.transform = `translate(${Math.random()*300-150}px,${Math.random()*200-100}px)`;
+};
+
+yes.onclick = () => {
+  step++;
+  if(step===1) text.innerText="متأكدة؟";
+  else if(step===2) text.innerText="صدك تحبيني؟";
+  else if(step===3) text.innerText="تعشقيني؟ ❤️";
+  else startPoem();
+};
+
+function startPoem() {
+  yes.style.display="none";
+  no.style.display="none";
+  text.innerText="";
+  voice.play();
+
+  poem.forEach((p,i)=>{
+    setTimeout(()=>{
+      text.innerText += p.l + "\n";
+
+      if(i===poem.length-1){
+        setTimeout(()=>{
+          screen1.style.display="none";
+          screen2.style.display="flex";
+        },1500);
+      }
+
+    }, p.t*1000);
+  });
+}
+</script>
+
+</body>
+</html>
